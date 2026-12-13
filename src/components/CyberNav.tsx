@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ScrollProgress } from "./motion/MotionWrappers";
 
 const navItems = [
+  { name: "Career", href: "#career" },
   { name: "Projects", href: "#project-experience" },
   { name: "Problem Solving", href: "#problem-solving" },
   { name: "Security", href: "#security-experience" },
@@ -14,6 +15,18 @@ const navItems = [
 
 export default function CyberNav() {
   const [isOpen, setIsOpen] = useState(false);
+  const pendingSection = useRef<string | null>(null);
+
+  const revealSection = () => {
+    const href = pendingSection.current;
+    pendingSection.current = null;
+    if (!href || href !== window.location.hash) return;
+    // The closing menu can interrupt the browser's smooth anchor navigation.
+    const section = document.getElementById(href.slice(1));
+    if (!section) return;
+    section.scrollIntoView({ behavior: "instant", block: "start" });
+    section.focus({ preventScroll: true });
+  };
 
   return (
     <>
@@ -28,7 +41,7 @@ export default function CyberNav() {
             박상우
           </a>
 
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden md:flex items-center gap-5 lg:gap-8 whitespace-nowrap">
             {navItems.map((item) => (
               <a
                 key={item.name}
@@ -44,6 +57,7 @@ export default function CyberNav() {
             className="md:hidden p-2 text-heading"
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Toggle menu"
+            aria-expanded={isOpen}
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               {isOpen ? (
@@ -55,7 +69,7 @@ export default function CyberNav() {
           </button>
         </div>
 
-        <AnimatePresence>
+        <AnimatePresence onExitComplete={revealSection}>
           {isOpen && (
             <motion.div
               className="md:hidden py-4 space-y-1 border-t border-border overflow-hidden"
@@ -69,7 +83,11 @@ export default function CyberNav() {
                   key={item.name}
                   href={item.href}
                   className="block py-2 text-sm text-body hover:text-accent"
-                  onClick={() => setIsOpen(false)}
+                  onClick={(event) => {
+                    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                    pendingSection.current = item.href;
+                    setIsOpen(false);
+                  }}
                 >
                   {item.name}
                 </a>

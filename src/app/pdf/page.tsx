@@ -1,3 +1,4 @@
+import { career } from "@/data/career";
 import {
   profile,
   about,
@@ -49,6 +50,17 @@ export default function PdfPage() {
           </div>
         </header>
 
+        <div className="pdf-no-break mb-4">
+          <h2 className="mb-1.5 text-[13px] font-bold text-gray-800 uppercase tracking-wide border-b border-gray-300 pb-0.5">
+            01. Career
+          </h2>
+          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 text-[11px]">
+            <span className="font-semibold">{career.company}</span>
+            <span className="text-gray-700">{career.team}</span>
+            <span className="ml-auto whitespace-nowrap text-gray-600">{career.period}</span>
+          </div>
+        </div>
+
         {/* Value Proposition */}
         <div className="pdf-no-break mb-4">
           <h2 className="mb-1.5 text-[13px] font-bold text-gray-800 uppercase tracking-wide border-b border-gray-300 pb-0.5">
@@ -57,12 +69,12 @@ export default function PdfPage() {
           <p className="text-[10.5px] text-gray-700 mb-2">
             {about.narrative}
           </p>
-          <p className="text-[11px] font-semibold text-gray-800 mb-2">
+          <p className="text-[11px] font-semibold text-gray-800 mb-2 break-keep text-balance">
             {about.valueProposition}
           </p>
           <div className="space-y-1">
             {about.keyStrengths.map((s, i) => (
-              <div key={i} className="text-[10.5px] text-gray-700">
+              <div key={i} className="text-[10.5px] text-gray-700 break-keep text-pretty">
                 <span className="font-semibold text-gray-800">{s.label}</span>
                 {" — "}
                 {s.detail}
@@ -88,7 +100,7 @@ export default function PdfPage() {
           {/* Left: Profile Detail */}
           <div className="pdf-no-break">
             <h2 className="mb-1.5 text-[13px] font-bold text-gray-800 uppercase tracking-wide border-b border-gray-300 pb-0.5">
-              학력 / 경력
+              학력 및 활동
             </h2>
             <ul className="space-y-1 text-[10.5px] text-gray-700">
               <li>
@@ -125,7 +137,7 @@ export default function PdfPage() {
       {/* ==================== Page 2: TRACER Project ==================== */}
       <section className="pdf-page">
         <h2 className="mb-3 text-[16px] font-bold text-gray-800 uppercase tracking-wide border-b-2 border-gray-800 pb-1">
-          01. Project Experience
+          02. Project Experience
         </h2>
 
         <div className="pdf-no-break mb-2">
@@ -162,14 +174,14 @@ export default function PdfPage() {
           </div>
 
           {/* P/A/R */}
-          <div className="space-y-1.5 text-[10.5px] text-gray-700 mb-2">
+          <div className="space-y-1.5 text-[10.5px] text-gray-700 mb-2 [&>div]:flex [&>div]:items-start [&>div>span]:shrink-0">
             <div>
               <span className="font-bold text-red-600 text-[9px] uppercase mr-1">
                 Problem:
               </span>
               <FormattedText
                 text={tracer.problem}
-                className="inline-block text-[10.5px]"
+                className="inline-block align-top text-[10.5px]"
               />
             </div>
             <div>
@@ -178,7 +190,7 @@ export default function PdfPage() {
               </span>
               <FormattedText
                 text={tracer.action}
-                className="inline-block text-[10.5px]"
+                className="inline-block align-top text-[10.5px]"
               />
             </div>
             <div>
@@ -187,7 +199,7 @@ export default function PdfPage() {
               </span>
               <FormattedText
                 text={tracer.result}
-                className="inline-block text-[10.5px]"
+                className="inline-block align-top text-[10.5px]"
               />
             </div>
           </div>
@@ -212,21 +224,21 @@ export default function PdfPage() {
           </div>
 
           {/* SecOps Relevance */}
-          <div className="text-[10px] text-gray-500 italic">
-            SecOps 연관성:
+          <div className="text-[10px] text-gray-500 italic flex items-start gap-1">
+            <span className="shrink-0">SecOps 연관성:</span>
             <FormattedText
               text={tracer.jobRelevance}
-              className="inline-block text-[10px]"
+              className="inline-block align-top text-[10px]"
             />
           </div>
         </div>
       </section>
 
       {/* ==================== Page 3: Security Bot + Problem Solving ==================== */}
-      <section className="pdf-page">
+      <section className="pdf-page [&_.break-words>div+div]:mt-0.5">
         {/* Security Bot */}
         <h2 className="mb-3 text-[16px] font-bold text-gray-800 uppercase tracking-wide border-b-2 border-gray-800 pb-1">
-          01. Project Experience (cont.)
+          02. Project Experience (cont.)
         </h2>
 
         <div className="pdf-no-break mb-4">
@@ -245,14 +257,14 @@ export default function PdfPage() {
             <span>{securityBot.role}</span>
           </div>
 
-          <div className="space-y-1.5 text-[10.5px] text-gray-700 mb-2">
+          <div className="space-y-1.5 text-[10.5px] text-gray-700 mb-2 [&>div]:flex [&>div]:items-start [&>div>span]:shrink-0">
             <div>
               <span className="font-bold text-red-600 text-[9px] uppercase mr-1">
                 Problem:
               </span>
               <FormattedText
                 text={securityBot.problem}
-                className="inline-block text-[10.5px]"
+                className="inline-block align-top text-[10.5px]"
               />
             </div>
             <div>
@@ -261,7 +273,7 @@ export default function PdfPage() {
               </span>
               <FormattedText
                 text={securityBot.action}
-                className="inline-block text-[10.5px]"
+                className="inline-block align-top text-[10.5px]"
               />
             </div>
             <div>
@@ -270,7 +282,7 @@ export default function PdfPage() {
               </span>
               <FormattedText
                 text={securityBot.result}
-                className="inline-block text-[10.5px]"
+                className="inline-block align-top text-[10.5px]"
               />
             </div>
           </div>
@@ -295,13 +307,13 @@ export default function PdfPage() {
 
         {/* Problem Solving */}
         <h2 className="mb-2 text-[13px] font-bold text-gray-800 uppercase tracking-wide border-b border-gray-300 pb-0.5">
-          02. Problem Solving
+          03. Problem Solving
         </h2>
 
         {allTroubleshooting.map((ts, i) => (
           <div
             key={i}
-            className="pdf-no-break text-[10px] text-gray-700 mb-3 pl-2 border-l-2 border-gray-300"
+            className="pdf-no-break text-[10px] text-gray-700 mb-2 pl-2 border-l-2 border-gray-300"
           >
             <span className="text-[9px] font-bold text-blue-600">
               [{ts.projectTitle}]
@@ -310,18 +322,18 @@ export default function PdfPage() {
               <span className="font-semibold text-red-600">문제:</span>{" "}
               {ts.issue}
             </div>
-            <div className="mt-0.5">
-              <span className="font-semibold text-blue-600">과정:</span>
+            <div className="mt-0.5 flex items-start gap-1">
+              <span className="shrink-0 font-semibold text-blue-600">과정:</span>
               <FormattedText
                 text={ts.process}
-                className="inline-block text-[10px]"
+                className="inline-block align-top text-[10px]"
               />
             </div>
-            <div className="mt-0.5">
-              <span className="font-semibold text-green-600">해결:</span>
+            <div className="mt-0.5 flex items-start gap-1">
+              <span className="shrink-0 font-semibold text-green-600">해결:</span>
               <FormattedText
                 text={ts.resolution}
-                className="inline-block text-[10px]"
+                className="inline-block align-top text-[10px]"
               />
             </div>
           </div>
@@ -333,7 +345,7 @@ export default function PdfPage() {
         {/* Security Experience */}
         <div className="pdf-no-break mb-4">
           <h2 className="mb-2 text-[16px] font-bold text-gray-800 uppercase tracking-wide border-b-2 border-gray-800 pb-1">
-            03. Security Experience
+            04. Security Experience
           </h2>
           <div className="grid grid-cols-2 gap-3">
             {securityExperience.map((item) => (
@@ -371,7 +383,7 @@ export default function PdfPage() {
         {/* Skills */}
         <div className="pdf-no-break mb-4">
           <h2 className="mb-2 text-[13px] font-bold text-gray-800 uppercase tracking-wide border-b border-gray-300 pb-0.5">
-            04. Skills
+            05. Skills
           </h2>
 
           <p className="text-[9px] font-bold text-blue-600 mb-1">주력 기술</p>
@@ -438,7 +450,9 @@ export default function PdfPage() {
           <h2 className="mb-1.5 text-[13px] font-bold text-gray-800 uppercase tracking-wide border-b border-gray-300 pb-0.5">
             Contact
           </h2>
-          <p className="text-[10.5px] text-gray-700">{contact.message}</p>
+          <p className="text-[10.5px] text-gray-700">
+            {contact.message || <a href={'mailto:' + contact.email}>{contact.email}</a>}
+          </p>
         </div>
       </section>
     </div>

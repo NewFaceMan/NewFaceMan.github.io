@@ -50,10 +50,10 @@ const links = [
 
 export default function CyberContact() {
   return (
-    <section className="py-24" id="contact">
+    <section className="py-24" id="contact" tabIndex={-1}>
       <div className="max-w-4xl mx-auto px-6">
         <ScrollReveal>
-          <p className="font-sans text-xs text-accent tracking-wider mb-2">05</p>
+          <p className="font-sans text-xs text-accent tracking-wider mb-2">06</p>
           <h2 className="text-3xl font-bold text-heading mb-4">Contact</h2>
           <p className="text-body text-base mb-12">{contact.message}</p>
         </ScrollReveal>

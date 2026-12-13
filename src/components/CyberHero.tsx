@@ -29,13 +29,15 @@ export default function CyberHero() {
           </FadeIn>
 
           <FadeIn delay={0.55} duration={0.6}>
-            <p className="text-body max-w-2xl text-base leading-relaxed mt-6">
-              {profile.description}
+            <p className="text-body max-w-2xl text-base leading-relaxed mt-6 break-keep text-pretty">
+              {profile.description.split(/(?<=\.)\s+/).map((sentence) => (
+                <span key={sentence} className="lg:block">{sentence}{" "}</span>
+              ))}
             </p>
           </FadeIn>
 
           <FadeIn delay={0.7} duration={0.6}>
-            <div className="flex flex-wrap gap-3 mt-8">
+            <div className="flex flex-wrap gap-x-1.5 gap-y-2 sm:gap-3 mt-8">
               {[
                 "Security Operations",
                 "DFIR",
@@ -44,7 +46,7 @@ export default function CyberHero() {
               ].map((item) => (
                 <span
                   key={item}
-                  className="text-xs font-medium px-3 py-1 rounded-md bg-accent-dim text-accent border border-accent-border"
+                  className="text-[11px] sm:text-xs font-medium px-1.5 sm:px-3 py-1 rounded-md bg-accent-dim text-accent border border-accent-border"
                 >
                   {item}
                 </span>

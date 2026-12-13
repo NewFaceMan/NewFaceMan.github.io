@@ -1,8 +1,8 @@
 export const profile = {
   name: "박상우",
-  title: "CERT & DFIR Analyst 지망",
+  title: "Security Engineer",
   description:
-    "공격자의 관점을 이해하고, 빠르고 체계적인 사고 대응과 반복 업무의 자동화를 추구하는 CERT 분석가가 되고자 합니다.",
+    "새로운 기술을 빠르게 익히고 직접 써 보며 제 것으로 만듭니다. 낯선 업무에도 유연하게 적응해 팀이 반복해서 겪는 문제를 해결하는 보안 엔지니어로 성장하겠습니다.",
   email: "polygun1207@naver.com",
   github: "https://github.com/NewFaceMan",
   linkedin:
@@ -12,9 +12,8 @@ export const profile = {
 
 export const about = {
   narrative:
-    "취약한 환경을 직접 구축하고 공격 시나리오를 설계·실행한 뒤 그 흔적을 추적하며, 공격자의 관점에서 방어를 설계하는 분석 습관을 체득했습니다. 기술적으로 \"어떻게 뚫렸는가\"를 분석하는 것을 넘어, \"왜 이 시점에 이 조직이 타깃이 되었는가\"까지 질문하는 분석가로 성장하고 있습니다.",
-  valueProposition:
-    "공격자의 관점을 이해하고, 빠르고 체계적인 사고 대응과 반복 업무의 자동화를 추구하는 CERT 분석가가 되고자 합니다.",
+    "직접 구축한 실습 환경에서 공격 시나리오를 재현하고 그 흔적을 추적했습니다. 침해 경로를 분석할 때는 공격자가 왜 그 시점에 해당 조직을 노렸는지도 함께 살핍니다.",
+  valueProposition: profile.description,
   keyStrengths: [
     {
       label: "공격자 관점의 위협 분석",
@@ -248,10 +247,10 @@ export const skills: SkillRow[] = [
 ];
 
 export const certifications = [
-  { name: "정보처리기사", status: "필기 합격 · 실기 4월 예정" },
-  { name: "디지털 포렌식 전문가 2급", status: "필기 합격 · 실기 6/13 예정" },
+  { name: "정보처리기사", status: "필기 합격" },
+  { name: "디지털 포렌식 전문가 2급", status: "필기 합격" },
   { name: "네트워크 관리사 2급", status: "필기 합격" },
-  { name: "정보보안기사", status: "필기 합격 · 실기 7~8월 예정" },
+  { name: "정보보안기사", status: "필기 합격" },
 ];
 
 export const education = [
@@ -293,7 +292,7 @@ export const contact = {
 };
 
 export const profileDetail = {
-  education: "강남대학교 ICT융합공학부 소프트웨어전공 학사 예정 (2026.08)",
+  education: "강남대학교 ICT융합공학부 소프트웨어전공 학사 졸업 (2026.08)",
   military: "공군 병장 만기전역 (2021.06.14 ~ 2023.03.13)",
   activities: [
     "강남대학교 정보보안 동아리 KIS 회장 (학술동아리 경진대회 우수상)",

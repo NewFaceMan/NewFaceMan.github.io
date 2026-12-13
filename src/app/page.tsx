@@ -1,6 +1,7 @@
 import ScrollToTop from "@/components/ScrollToTop";
 import CyberNav from "@/components/CyberNav";
 import CyberHero from "@/components/CyberHero";
+import CyberCareer from "@/components/CyberCareer";
 import CyberProjectExperience from "@/components/CyberProjectExperience";
 import CyberProblemSolving from "@/components/CyberProblemSolving";
 import CyberSecurityExperience from "@/components/CyberSecurityExperience";
@@ -67,6 +68,7 @@ export default function Home() {
       <CyberNav />
       <main className="relative z-10">
         <CyberHero />
+        <CyberCareer />
         <CyberProjectExperience />
         <CyberProblemSolving />
         <CyberSecurityExperience />
